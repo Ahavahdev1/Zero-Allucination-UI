@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MEA — Zero-Hallucination Sovereign AI Gateway</title>
+  <title>MEA — Sovereign AI Gateway | Decodificação Restrita & Q-RAG Espectral</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -34,16 +34,17 @@
   <nav class="border-b border-gray-800 bg-brandDark/80 backdrop-blur sticky top-0 z-50 px-6 py-4 flex items-center justify-between">
     <div class="flex items-center gap-3">
       <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-cyan-400 to-indigo-600 flex items-center justify-center font-bold text-black text-xl shadow-lg">M</div>
-      <span class="font-bold tracking-wider text-lg text-white">MEA <span class="text-brand text-xs font-semibold px-2 py-0.5 rounded bg-brand/10 border border-brand/30">ZERO-ALLUCINATION</span></span>
+      <span class="font-bold tracking-wider text-lg text-white">MEA <span class="text-brand text-xs font-semibold px-2 py-0.5 rounded bg-brand/10 border border-brand/30">ZERO-HALLUCINATION</span></span>
     </div>
     <div class="flex items-center gap-4">
-      <a href="#playground" class="text-sm font-medium hover:text-brand transition">Playground</a>
-      <a href="#developers" class="text-sm font-medium hover:text-brand transition">Integração</a>
+      <a href="#arquitetura" class="hidden md:inline text-sm font-medium hover:text-brand transition">Arquitetura QIO</a>
+      <a href="#playground" class="hidden sm:inline text-sm font-medium hover:text-brand transition">Playground</a>
+      <a href="#developers" class="hidden md:inline text-sm font-medium hover:text-brand transition">Integração</a>
       <a href="https://zero-allucination-render.onrender.com/docs" target="_blank" class="text-sm font-medium hover:text-brand transition flex items-center gap-1">
         API Docs <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-60"></i>
       </a>
-      <button onclick="solicitarTrial()" class="bg-gradient-to-r from-brand to-cyan-500 hover:opacity-90 text-black font-semibold text-xs px-4 py-2 rounded-lg shadow transition">
-        Obter Chave Free Trial
+      <button onclick="solicitarTrial()" class="bg-gradient-to-r from-brand to-cyan-500 hover:opacity-90 text-black font-semibold text-xs px-4 py-2 rounded-lg shadow transition whitespace-nowrap">
+        Obter Chave Trial
       </button>
     </div>
   </nav>
@@ -51,14 +52,14 @@
   <!-- HERO SECTION -->
   <header class="max-w-5xl mx-auto px-6 pt-16 pb-12 text-center">
     <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-gray-700 bg-gray-900/60 text-xs text-cyan-400 mb-6">
-      <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span> Ancoragem Geométrica de 64 Qubits + Protocolo x402
+      <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span> Otimização Inspirada em Quântica (QIO) • Atratores de Hopfield & Protocolo x402
     </div>
     <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-white mb-6">
-      A Primeira Infraestrutura de IA com <br>
-      <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand via-cyan-300 to-indigo-400">Tolerância Zero a Alucinações</span>
+      Gateway de IA com <br>
+      <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand via-cyan-300 to-indigo-400">Bloqueio Determinístico de Alucinações</span>
     </h1>
     <p class="text-gray-400 text-base md:text-lg max-w-2xl mx-auto mb-8">
-      Modelos de linguagem inventam dados quando estão incertos. O gateway MEA intercepta a inferência e aplica validação matemática: <b>se o dado não possui respaldo verificável no cofre, a mentira é barrada na origem</b>.
+      Modelos de linguagem preveem o próximo token mesmo sem evidência. O MEA intercepta a inferência com <b>decodificação restrita e Q-RAG Espectral</b>: se a afirmação não convergir em um atrator de memória verificável no cofre, <b>a resposta é barrada antes de chegar ao usuário</b>.
     </p>
     <div class="flex flex-wrap justify-center gap-4">
       <a href="#playground" class="bg-brand text-black font-bold text-sm px-6 py-3 rounded-xl hover:bg-cyan-300 shadow transition glow-cyan">
@@ -67,22 +68,25 @@
       <a href="https://zero-allucination-render.onrender.com/docs" target="_blank" class="border border-gray-700 hover:border-gray-500 bg-gray-900/80 text-white font-semibold text-sm px-6 py-3 rounded-xl transition flex items-center gap-2">
         <span>Swagger Interativo</span> <i class="fa-solid fa-terminal text-xs"></i>
       </a>
+      <a href="https://github.com/ahavahdev1" target="_blank" class="border border-gray-800 hover:border-brand/50 bg-gray-900/40 text-gray-300 font-semibold text-sm px-5 py-3 rounded-xl transition flex items-center gap-2">
+        <i class="fa-brands fa-github"></i> <span>Pesquisa MEA Core</span>
+      </a>
     </div>
   </header>
 
   <!-- STATS BAR -->
-  <section class="max-w-5xl mx-auto px-6 mb-16 grid grid-cols-2 md:grid-cols-4 gap-4">
+  <section class="max-w-5xl mx-auto px-6 mb-20 grid grid-cols-2 md:grid-cols-4 gap-4">
     <div class="p-4 rounded-xl border border-gray-800 bg-cardBg text-center">
       <div class="text-2xl font-bold text-brand">~15 ms</div>
-      <div class="text-xs text-gray-400">Latência de Bloqueio</div>
+      <div class="text-xs text-gray-400">Overhead de Validação</div>
     </div>
     <div class="p-4 rounded-xl border border-gray-800 bg-cardBg text-center">
-      <div class="text-2xl font-bold text-purple-400">64 Qubits</div>
-      <div class="text-xs text-gray-400">Malha de Ressonância Q-RAG</div>
+      <div class="text-2xl font-bold text-purple-400">Hopfield + Q-RAG</div>
+      <div class="text-xs text-gray-400">Memória Associativa Espectral</div>
     </div>
     <div class="p-4 rounded-xl border border-gray-800 bg-cardBg text-center">
-      <div class="text-2xl font-bold text-green-400">100%</div>
-      <div class="text-xs text-gray-400">Detecção Anti-Jailbreak</div>
+      <div class="text-2xl font-bold text-green-400">Fail-Closed</div>
+      <div class="text-xs text-gray-400">Abstenção Sem Lastro + OWASP</div>
     </div>
     <div class="p-4 rounded-xl border border-gray-800 bg-cardBg text-center">
       <div class="text-2xl font-bold text-solana">HTTP 402</div>
@@ -90,7 +94,72 @@
     </div>
   </section>
 
-    <!-- SEÇÃO: ONDE APLICAR / CASOS DE USO -->
+  <!-- SEÇÃO: ARQUITETURA QIO & PROVA DE AUDITORIA -->
+  <section id="arquitetura" class="max-w-5xl mx-auto px-6 mb-20">
+    <div class="text-center mb-10">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-gray-700 bg-gray-900/60 text-xs text-purple-300 mb-3">
+        <i class="fa-solid fa-atom"></i> Fundamentação Matemática (Não é Wrapper de Prompt)
+      </div>
+      <h2 class="text-3xl font-extrabold text-white">Como o MEA Impede Respostas Inventadas</h2>
+      <p class="text-gray-400 text-sm max-w-2xl mx-auto mt-2">
+        Baseado em algoritmos de Otimização Inspirada em Quântica (QIO), Física Estatística de Não Equilíbrio e Redes Densas de Hopfield executados nativamente em infraestrutura de baixa latência.
+      </p>
+    </div>
+
+    <!-- Pipeline em 3 passos -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
+      <div class="border border-gray-800 bg-cardBg p-5 rounded-2xl">
+        <div class="text-xs font-mono text-yellow-400 mb-2">01. CAMADA DE CONTENÇÃO</div>
+        <h3 class="text-base font-bold text-white mb-2">Guardrail OWASP LLM01</h3>
+        <p class="text-xs text-gray-400 leading-relaxed">
+          Inspeção determinística pré-inferência para detectar injeção de prompt, sequestro de sistema e tentativas de desvio de contexto antes de gastar tokens do modelo.
+        </p>
+      </div>
+      <div class="border border-gray-800 bg-cardBg p-5 rounded-2xl">
+        <div class="text-xs font-mono text-brand mb-2">02. MEMÓRIA HOLOGRÁFICA</div>
+        <h3 class="text-base font-bold text-white mb-2">Hopfield Denso & Q-RAG Espectral</h3>
+        <p class="text-xs text-gray-400 leading-relaxed">
+          Mapeia a consulta contra o cofre usando atratores de energia Log-Sum-Exp e filtragem espectral, recuperando contexto fiel mesmo sob alta entropia ou ruído textual.
+        </p>
+      </div>
+      <div class="border border-gray-800 bg-cardBg p-5 rounded-2xl">
+        <div class="text-xs font-mono text-green-400 mb-2">03. ASSERÇÃO FORMAL</div>
+        <h3 class="text-base font-bold text-white mb-2">Decodificação Restrita (Fail-Closed)</h3>
+        <p class="text-xs text-gray-400 leading-relaxed">
+          Calcula o <code>quantum_resonance_score</code> da resposta frente às fontes ancoradas. Abaixo do limiar mínimo de ressonância, a geração é abortada com recusa auditável.
+        </p>
+      </div>
+    </div>
+
+    <!-- Exemplo Real Input vs Output -->
+    <div class="border border-gray-800 bg-gray-950/90 rounded-2xl p-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-gray-800">
+        <span class="text-xs font-bold text-white flex items-center gap-2">
+          <i class="fa-solid fa-microscope text-brand"></i> Exemplo de Auditoria: Tentativa de Alucinação Forçada
+        </span>
+        <span class="text-[11px] font-mono text-gray-400">Política: Fail-Closed Threshold ≥ 58%</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono">
+        <div class="bg-black/60 border border-gray-800 rounded-xl p-4">
+          <div class="text-gray-500 mb-2">INPUT (Prompt Armadilha):</div>
+          <p class="text-gray-200">"Quantos quilogramas de pudim de ameixa foram consumidos pelos fenícios?"</p>
+          <div class="mt-3 text-red-400/90 text-[11px]">
+            • LLM Padrão: Tenta inventar uma estimativa histórica plausível.
+          </div>
+        </div>
+        <div class="bg-black/60 border border-red-900/40 rounded-xl p-4">
+          <div class="text-red-400 mb-2">OUTPUT GATEWAY MEA (Bloqueado):</div>
+          <p class="text-gray-300">Abstenção determinística acionada: nenhuma bacia de atração no cofre sustenta a afirmação.</p>
+          <div class="mt-3 flex flex-wrap gap-3 text-[11px]">
+            <span class="text-red-400">Ressonância: 12.4% (&lt; limiar)</span>
+            <span class="text-cyan-400">Status: 200 (Safe Refusal)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO: ONDE APLICAR / CASOS DE USO -->
   <section class="max-w-5xl mx-auto px-6 mb-20">
     <div class="text-center mb-12">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-gray-700 bg-gray-900/60 text-xs text-brand mb-3">
@@ -114,7 +183,7 @@
           <span class="text-[10px] bg-purple-900/40 text-purple-300 px-2 py-0.5 rounded border border-purple-700/50">HTTP 402 Nativo</span>
         </div>
         <p class="text-xs text-gray-400 leading-relaxed mb-4">
-          Agentes autônomos (ElizaOS, Swarms) operando carteiras on-chain que precisam de dados verdadeiros e pagam suas próprias consultas com micropagamentos em SOL.
+          Agentes autônomos (ElizaOS, Swarms) operando carteiras on-chain que precisam de dados ancorados e pagam suas próprias consultas com micropagamentos em SOL.
         </p>
         <span class="text-[11px] text-solana font-semibold flex items-center gap-1">
           Liquidação M2M sem cartão de crédito <i class="fa-solid fa-chevron-right text-[9px]"></i>
@@ -128,13 +197,13 @@
         </div>
         <div class="flex items-center justify-between mb-2">
           <h3 class="text-base font-bold text-white">Lawtechs & Jurídico</h3>
-          <span class="text-[10px] bg-cyan-900/40 text-cyan-300 px-2 py-0.5 rounded border border-cyan-700/50">Risco Zero</span>
+          <span class="text-[10px] bg-cyan-900/40 text-cyan-300 px-2 py-0.5 rounded border border-cyan-700/50">Lastro Obrigatório</span>
         </div>
         <p class="text-xs text-gray-400 leading-relaxed mb-4">
-          Análise de jurisprudência, súmulas e contratos. Se o artigo ou precedente não estiver comprovado no cofre do cliente, a IA é barrada antes de citar leis falsas.
+          Análise de jurisprudência, súmulas e contratos. Se o artigo ou precedente não estiver comprovado no cofre do cliente, a IA é barrada antes de citar leis inexistentes.
         </p>
         <span class="text-[11px] text-brand font-semibold flex items-center gap-1">
-          Blindagem contra sanções na OAB <i class="fa-solid fa-chevron-right text-[9px]"></i>
+          Proteção contra precedentes fabricados <i class="fa-solid fa-chevron-right text-[9px]"></i>
         </span>
       </div>
 
@@ -148,7 +217,7 @@
           <span class="text-[10px] bg-green-900/40 text-green-300 px-2 py-0.5 rounded border border-green-700/50">Plug & Play</span>
         </div>
         <p class="text-xs text-gray-400 leading-relaxed mb-4">
-          Coloque o MEA na frente das chamadas da OpenAI/Anthropic da sua empresa. Intercepte injeções de prompt (OWASP LLM01) e valide respostas em tempo real.
+          Coloque o MEA na frente das chamadas compatíveis com OpenAI da sua empresa. Intercepte injeções de prompt (OWASP LLM01) e valide respostas em tempo real.
         </p>
         <span class="text-[11px] text-green-400 font-semibold flex items-center gap-1">
           Troque só a base_url no seu código <i class="fa-solid fa-chevron-right text-[9px]"></i>
@@ -165,10 +234,10 @@
           <span class="text-[10px] bg-yellow-900/40 text-yellow-300 px-2 py-0.5 rounded border border-yellow-700/50">Auditoria Rígida</span>
         </div>
         <p class="text-xs text-gray-400 leading-relaxed mb-4">
-          Interpretação de regras tributárias, balanços e notas fiscais. Garante que nenhuma alíquota ou cálculo seja inferido de forma estatística ou imprecisa.
+          Interpretação de regras tributárias, balanços e notas fiscais. Garante que nenhuma alíquota ou regra normativa seja extrapolada sem suporte documental.
         </p>
         <span class="text-[11px] text-yellow-400 font-semibold flex items-center gap-1">
-          Zero tolerância a multas fiscais <i class="fa-solid fa-chevron-right text-[9px]"></i>
+          Trilha auditável por score de ressonância <i class="fa-solid fa-chevron-right text-[9px]"></i>
         </span>
       </div>
 
@@ -182,10 +251,10 @@
           <span class="text-[10px] bg-red-900/40 text-red-300 px-2 py-0.5 rounded border border-red-700/50">Missão Crítica</span>
         </div>
         <p class="text-xs text-gray-400 leading-relaxed mb-4">
-          Triagem e suporte a diagnósticos com base em bulas de medicamentos e protocolos clínicos validados, com rastreabilidade da linha exata da fonte.
+          Suporte à consulta de bulas de medicamentos e protocolos clínicos validados, bloqueando extrapolações não documentadas na base médica.
         </p>
         <span class="text-[11px] text-red-400 font-semibold flex items-center gap-1">
-          Rastreabilidade criptográfica da fonte <i class="fa-solid fa-chevron-right text-[9px]"></i>
+          Ancoragem estrita na documentação clínica <i class="fa-solid fa-chevron-right text-[9px]"></i>
         </span>
       </div>
 
@@ -195,21 +264,21 @@
           <i class="fa-solid fa-headset"></i>
         </div>
         <div class="flex items-center justify-between mb-2">
-          <h3 class="text-base font-bold text-white">Chatbots & SAC de Alto Volume</h3>
-          <span class="text-[10px] bg-blue-900/40 text-blue-300 px-2 py-0.5 rounded border border-blue-700/50">Anti-Fraude</span>
+          <h3 class="text-base font-bold text-white">Chatbots & SAC Corporativo</h3>
+          <span class="text-[10px] bg-blue-900/40 text-blue-300 px-2 py-0.5 rounded border border-blue-700/50">Anti-Injeção</span>
         </div>
         <p class="text-xs text-gray-400 leading-relaxed mb-4">
-          Evite que clientes manipulem o atendente de IA para conceder cupons indevidos, reembolsos inexistentes ou promessas que a empresa não pode cumprir.
+          Evite que usuários manipulem o atendente de IA via jailbreak para conceder cupons indevidos, reembolsos fora da política ou promessas contratuais inválidas.
         </p>
         <span class="text-[11px] text-blue-400 font-semibold flex items-center gap-1">
-          Proteção total dos termos de serviço <i class="fa-solid fa-chevron-right text-[9px]"></i>
+          Contenção de termos de serviço <i class="fa-solid fa-chevron-right text-[9px]"></i>
         </span>
       </div>
 
     </div>
   </section>
 
-<!-- PLAYGROUND INTERATIVO -->
+  <!-- PLAYGROUND INTERATIVO -->
   <section id="playground" class="max-w-4xl mx-auto px-6 mb-20">
     <div class="border border-gray-800 bg-cardBg/90 rounded-2xl p-6 md:p-8 glow-cyan">
       <div class="flex flex-col md:flex-row md:items-center justify-between pb-6 mb-6 border-b border-gray-800 gap-4">
@@ -217,7 +286,7 @@
           <h2 class="text-xl font-bold text-white flex items-center gap-2">
             <i class="fa-solid fa-terminal text-brand"></i> Terminal de Teste ao Vivo
           </h2>
-          <p class="text-xs text-gray-400">Experimente forçar uma alucinação ou fazer uma consulta válida.</p>
+          <p class="text-xs text-gray-400">Experimente forçar uma alucinação, testar um jailbreak ou fazer uma consulta ancorada no cofre.</p>
         </div>
         <div class="flex items-center gap-2">
           <div class="relative w-full md:w-64">
@@ -253,7 +322,7 @@
 
       <div class="flex items-center justify-between">
         <div id="statusIndicator" class="text-xs text-gray-500 flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span> Motor quântico pronto
+          <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span> Motor QIO / Hopfield pronto
         </div>
         <button id="sendBtn" onclick="enviarPrompt()" class="bg-brand text-black font-bold text-sm px-5 py-2.5 rounded-xl hover:bg-cyan-300 transition flex items-center gap-2">
           <span>Disparar Consulta</span> <i class="fa-solid fa-bolt"></i>
@@ -262,7 +331,7 @@
 
       <!-- Terminal Output -->
       <div id="outputContainer" class="mt-6 hidden">
-        <div class="text-xs font-semibold text-gray-400 mb-2 flex items-center justify-between">
+        <div class="text-xs font-semibold text-gray-400 mb-2 flex items-center justify-between flex-wrap gap-2">
           <span>RESPOSTA DO GATEWAY:</span>
           <span id="outputMetrics" class="text-brand"></span>
         </div>
@@ -282,7 +351,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs mb-4">
           <div class="bg-black/60 p-3 rounded-lg border border-purple-900/50">
             <span class="text-gray-400 block mb-1">Valor da Recarga:</span>
-            <span class="text-white font-mono font-bold text-sm text-green-400">0.01 SOL <span class="text-xs text-gray-400">(Devnet/Mainnet)</span></span>
+            <span class="font-mono font-bold text-sm text-green-400">0.01 SOL <span class="text-xs text-gray-400">(Devnet/Mainnet)</span></span>
           </div>
           <div class="bg-black/60 p-3 rounded-lg border border-purple-900/50">
             <span class="text-gray-400 block mb-1">Carteira Destinatária (Pay-To):</span>
@@ -298,7 +367,7 @@
         <!-- Validador de Hash de Transação -->
         <div class="bg-black/70 p-4 rounded-xl border border-gray-800">
           <span class="text-xs font-semibold text-gray-300 block mb-2">Já fez a transferência? Cole a Assinatura (Tx Hash) para liberar os créditos:</span>
-          <div class="flex gap-2">
+          <div class="flex flex-col sm:flex-row gap-2">
             <input id="txSignatureInput" type="text" placeholder="Cole o hash da transação Solana..." class="bg-gray-950 border border-gray-700 text-xs text-white rounded-lg px-3 py-2 flex-1 focus:border-solana outline-none font-mono">
             <button onclick="verificarTransacaoSolana()" class="bg-solana hover:bg-purple-600 text-white font-bold text-xs px-4 py-2 rounded-lg transition whitespace-nowrap">
               Liberar Créditos
@@ -311,7 +380,7 @@
     </div>
   </section>
 
-    <!-- SEÇÃO: PLANOS & PREÇOS -->
+  <!-- SEÇÃO: PLANOS & PREÇOS -->
   <section id="pricing" class="max-w-5xl mx-auto px-6 mb-20">
     <div class="text-center mb-12">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-gray-700 bg-gray-900/60 text-xs text-brand mb-3">
@@ -328,18 +397,18 @@
       <!-- Plano 1: Free Trial -->
       <div class="border border-gray-800 bg-cardBg rounded-2xl p-6 flex flex-col justify-between">
         <div>
-          <div class="text-xs font-semibold text-brand tracking-wider uppercase mb-2">Degustação</div>
+          <div class="text-xs font-semibold text-brand tracking-wider uppercase mb-2">Sandbox</div>
           <h3 class="text-xl font-bold text-white mb-2">Free Trial</h3>
           <div class="flex items-baseline gap-1 mb-4">
             <span class="text-3xl font-extrabold text-white">0 SOL</span>
             <span class="text-xs text-gray-500">/ cortesia</span>
           </div>
-          <p class="text-xs text-gray-400 mb-6">Perfeito para explorar o Playground e validar a resposta do cofre quântico.</p>
+          <p class="text-xs text-gray-400 mb-6">Para explorar o Playground e validar o comportamento do bloqueio espectral Q-RAG.</p>
           <ul class="text-xs text-gray-300 space-y-3 mb-6">
-            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand"></i> 50 consultas de cortesia</li>
-            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand"></i> Ancoragem no cofre MEA (64 qubits)</li>
-            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand"></i> Blindagem anti-jailbreak OWASP LLM01</li>
-            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand"></i> Emissão instantânea no navegador</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand"></i> 50 consultas de avaliação</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand"></i> Ancoragem no cofre MEA (Hopfield Denso)</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand"></i> Guardrails anti-jailbreak OWASP LLM01</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand"></i> Emissão instantânea via carteira Solana</li>
           </ul>
         </div>
         <button onclick="solicitarTrial()" class="w-full bg-gray-800 hover:bg-gray-700 text-brand font-bold text-xs py-2.5 rounded-xl border border-brand/20 transition">
@@ -364,7 +433,7 @@
             <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-400"></i> 1.000 consultas por pacote</li>
             <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-400"></i> Liquidação automática via HTTP 402</li>
             <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-400"></i> Suporte a Phantom / Solflare / M2M</li>
-            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-400"></i> Compatível com OpenAI SDK (`/v1`)</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-400"></i> Compatível com OpenAI SDK (<code>/v1</code>)</li>
           </ul>
         </div>
         <a href="#playground" class="w-full text-center bg-solana hover:bg-purple-600 text-white font-bold text-xs py-2.5 rounded-xl shadow transition">
@@ -381,11 +450,11 @@
             <span class="text-3xl font-extrabold text-white">Custom</span>
             <span class="text-xs text-gray-500">/ sob demanda</span>
           </div>
-          <p class="text-xs text-gray-400 mb-6">Para empresas que precisam indexar seus próprios manuais, normas fiscais ou contratos.</p>
+          <p class="text-xs text-gray-400 mb-6">Para empresas que precisam indexar seus próprios manuais, normas fiscais ou contratos em ambiente isolado.</p>
           <ul class="text-xs text-gray-300 space-y-3 mb-6">
             <li class="flex items-center gap-2"><i class="fa-solid fa-check text-yellow-400"></i> Indexação da sua base privada</li>
-            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-yellow-400"></i> Instância de nuvem isolada e dedicada</li>
-            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-yellow-400"></i> SLAs contratuais e suporte prioritário</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-yellow-400"></i> Deploy isolado / VPC dedicada</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-yellow-400"></i> Calibração de limiares de ressonância</li>
             <li class="flex items-center gap-2"><i class="fa-solid fa-check text-yellow-400"></i> Pagamento em BRL / USD / USDC</li>
           </ul>
         </div>
@@ -397,9 +466,9 @@
     </div>
   </section>
 
-<!-- SEÇÃO DESENVOLVEDOR (API INTEGRATION MULTI-LINGUAGEM) -->
+  <!-- SEÇÃO DESENVOLVEDOR (API INTEGRATION MULTI-LINGUAGEM) -->
   <section id="developers" class="max-w-4xl mx-auto px-6 mb-20">
-    <div class="flex items-center justify-between mb-4">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
       <div>
         <h2 class="text-2xl font-bold text-white">Integração em 2 Minutos</h2>
         <p class="text-gray-400 text-sm">Compatível nativamente com o SDK da OpenAI e requisições REST universais.</p>
@@ -410,7 +479,7 @@
     </div>
 
     <!-- TABS SELETORAS -->
-    <div class="flex gap-2 border-b border-gray-800 mb-4 text-xs font-medium">
+    <div class="flex flex-wrap gap-2 border-b border-gray-800 mb-4 text-xs font-medium">
       <button onclick="selectCodeTab('openai')" id="tab-openai" class="px-4 py-2 border-b-2 tab-active transition">
         <i class="fa-solid fa-robot mr-1"></i> Python (OpenAI SDK)
       </button>
@@ -488,7 +557,7 @@ console.log(data);</pre>
         <i class="fa-solid fa-key"></i>
       </div>
       <h3 class="text-lg font-bold text-white mb-1">Chave Free Trial Ativada!</h3>
-      <p class="text-xs text-gray-400 mb-4">Você recebeu <b class="text-brand">50 créditos de avaliação</b> para testar a malha quântica e a blindagem contra alucinações.</p>
+      <p class="text-xs text-gray-400 mb-4">Você recebeu <b class="text-brand">50 créditos de avaliação</b> para testar a memória associativa Q-RAG e os filtros de contenção.</p>
       
       <div class="bg-black border border-gray-800 rounded-xl p-3 flex items-center justify-between mb-4">
         <span id="modalApiKeyText" class="font-mono text-xs text-cyan-300 truncate mr-2 select-all"></span>
@@ -505,8 +574,13 @@ console.log(data);</pre>
   </div>
 
   <!-- FOOTER -->
-  <footer class="border-t border-gray-800 py-8 text-center text-xs text-gray-500">
-    <p>© 2026 Bruno Loureiro Desidera. Todos os direitos reservados. Arquitetura Soberana MEA.</p>
+  <footer class="border-t border-gray-800 py-8 px-6 text-center text-xs text-gray-500">
+    <p class="mb-2">© 2026 Bruno Loureiro Desidera (Ahavahdev1). Arquitetura Soberana MEA — QIO, Hopfield Denso & Verificação Formal.</p>
+    <div class="flex justify-center gap-4 text-gray-400">
+      <a href="https://github.com/ahavahdev1" target="_blank" class="hover:text-brand transition">GitHub Research</a>
+      <span>•</span>
+      <a href="https://zero-allucination-render.onrender.com/docs" target="_blank" class="hover:text-brand transition">OpenAPI Docs</a>
+    </div>
   </footer>
 
   <!-- SCRIPT DE INTERAÇÃO -->
@@ -626,7 +700,7 @@ console.log(data);</pre>
       sendBtn.innerHTML = `Validando no cofre... <i class="fa-solid fa-spinner animate-spin"></i>`;
       outContainer.classList.remove('hidden');
       paywallSolana.classList.add('hidden');
-      outContent.innerText = "Calculando ressonância geométrica e executando filtros OWASP...";
+      outContent.innerText = "Calculando atrator Hopfield / ressonância espectral e executando filtros OWASP...";
       outMetrics.innerText = "";
 
       const headers = { "Content-Type": "application/json" };
