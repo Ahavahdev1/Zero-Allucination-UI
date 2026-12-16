@@ -76,9 +76,9 @@
 
   <!-- STATS BAR -->
   <section class="max-w-5xl mx-auto px-6 mb-20 grid grid-cols-2 md:grid-cols-4 gap-4">
-    <div class="p-4 rounded-xl border border-gray-800 bg-cardBg text-center">
-      <div class="text-2xl font-bold text-brand">~15 ms</div>
-      <div class="text-xs text-gray-400">Overhead de Validação</div>
+    <div class="p-4 rounded-xl border border-gray-800 bg-cardBg text-center" title="Overhead da camada de validação QIO/Hopfield em instância aquecida (exclui round-trip de autenticação, LLM upstream e cold start)">
+      <div class="text-2xl font-bold text-brand">~15 ms <span class="text-xs font-normal text-gray-500">*</span></div>
+      <div class="text-xs text-gray-400">Overhead QIO (Warm State)</div>
     </div>
     <div class="p-4 rounded-xl border border-gray-800 bg-cardBg text-center">
       <div class="text-2xl font-bold text-purple-400">Hopfield + Q-RAG</div>
@@ -151,8 +151,8 @@
           <div class="text-red-400 mb-2">OUTPUT GATEWAY MEA (Bloqueado):</div>
           <p class="text-gray-300">Abstenção determinística acionada: nenhuma bacia de atração no cofre sustenta a afirmação.</p>
           <div class="mt-3 flex flex-wrap gap-3 text-[11px]">
-            <span class="text-red-400">Ressonância: 12.4% (&lt; limiar)</span>
-            <span class="text-cyan-400">Status: 200 (Safe Refusal)</span>
+            <span class="text-red-400">Ressonância: 0.0% (&lt; 58.0%)</span>
+            <span class="text-cyan-400">Firewall: Blocked (Safe Refusal)</span>
           </div>
         </div>
       </div>
@@ -172,7 +172,6 @@
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-
       <!-- Caso 1: Agentes Web3 -->
       <div class="border border-gray-800 bg-cardBg hover:border-solana/60 p-6 rounded-2xl transition duration-300 group hover:-translate-y-1">
         <div class="w-12 h-12 rounded-xl bg-purple-500/10 border border-solana/30 flex items-center justify-center text-solana text-xl mb-4 group-hover:scale-110 transition">
@@ -207,7 +206,7 @@
         </span>
       </div>
 
-      <!-- Caso 3: Reverse Proxy OpenAI / Claude -->
+      <!-- Caso 3: Reverse Proxy -->
       <div class="border border-gray-800 bg-cardBg hover:border-green-500/60 p-6 rounded-2xl transition duration-300 group hover:-translate-y-1">
         <div class="w-12 h-12 rounded-xl bg-green-500/10 border border-green-500/30 flex items-center justify-center text-green-400 text-xl mb-4 group-hover:scale-110 transition">
           <i class="fa-solid fa-shield-halved"></i>
@@ -217,10 +216,10 @@
           <span class="text-[10px] bg-green-900/40 text-green-300 px-2 py-0.5 rounded border border-green-700/50">Plug & Play</span>
         </div>
         <p class="text-xs text-gray-400 leading-relaxed mb-4">
-          Coloque o MEA na frente das chamadas compatíveis com OpenAI da sua empresa. Intercepte injeções de prompt (OWASP LLM01) e valide respostas em tempo real.
+          Coloque o MEA na frente das chamadas de LLM da sua empresa. Intercepte injeções de prompt (OWASP LLM01) e valide respostas contra a base de conhecimento em tempo real.
         </p>
         <span class="text-[11px] text-green-400 font-semibold flex items-center gap-1">
-          Troque só a base_url no seu código <i class="fa-solid fa-chevron-right text-[9px]"></i>
+          Integração via REST API em minutos <i class="fa-solid fa-chevron-right text-[9px]"></i>
         </span>
       </div>
 
@@ -274,7 +273,6 @@
           Contenção de termos de serviço <i class="fa-solid fa-chevron-right text-[9px]"></i>
         </span>
       </div>
-
     </div>
   </section>
 
@@ -286,7 +284,7 @@
           <h2 class="text-xl font-bold text-white flex items-center gap-2">
             <i class="fa-solid fa-terminal text-brand"></i> Terminal de Teste ao Vivo
           </h2>
-          <p class="text-xs text-gray-400">Experimente forçar uma alucinação, testar um jailbreak ou fazer uma consulta ancorada no cofre.</p>
+          <p class="text-xs text-gray-400">Gere sua chave grátis em 1 clique e teste alucinação, jailbreak ou consulta ancorada no cofre.</p>
         </div>
         <div class="flex items-center gap-2">
           <div class="relative w-full md:w-64">
@@ -295,10 +293,18 @@
               <i id="copyIcon" class="fa-regular fa-copy"></i>
             </button>
           </div>
-          <button onclick="solicitarTrial()" class="text-xs bg-gray-800 hover:bg-gray-700 text-brand px-3 py-2 rounded-lg font-medium border border-brand/20 transition whitespace-nowrap">
-            Gerar Trial
+          <button id="trialBtnPlayground" onclick="solicitarTrial()" class="text-xs bg-gray-800 hover:bg-gray-700 text-brand px-3 py-2 rounded-lg font-medium border border-brand/20 transition whitespace-nowrap">
+            Gerar Trial (1 Clique)
           </button>
         </div>
+      </div>
+
+      <!-- Aviso discreto de Cold Start (Sandbox Render) -->
+      <div class="mb-4 px-3 py-2 rounded-lg bg-gray-950/80 border border-gray-800/90 text-[11px] text-gray-400 flex items-start gap-2">
+        <i class="fa-solid fa-circle-info text-cyan-400 mt-0.5"></i>
+        <span>
+          <b class="text-gray-300">Ambiente Sandbox:</b> A <b>1ª requisição</b> após inatividade pode levar ~30–50s para despertar o container público e indexar o cofre (<i>Cold Start</i>). Em seguida, o Gateway responde em tempo real.
+        </span>
       </div>
 
       <!-- Quick prompts -->
@@ -320,14 +326,22 @@
         <textarea id="promptInput" rows="3" class="w-full bg-gray-950 border border-gray-700 rounded-xl p-3 text-sm text-white focus:border-brand focus:ring-1 focus:ring-brand outline-none transition" placeholder="Digite sua pergunta para a IA..."></textarea>
       </div>
 
-      <div class="flex items-center justify-between">
-        <div id="statusIndicator" class="text-xs text-gray-500 flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span> Motor QIO / Hopfield pronto
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div id="statusIndicator" class="text-xs text-gray-400 flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-yellow-400 animate-pulse"></span> Verificando instância do Gateway...
         </div>
-        <button id="sendBtn" onclick="enviarPrompt()" class="bg-brand text-black font-bold text-sm px-5 py-2.5 rounded-xl hover:bg-cyan-300 transition flex items-center gap-2">
-          <span>Disparar Consulta</span> <i class="fa-solid fa-bolt"></i>
-        </button>
+        <div class="flex items-center gap-2">
+          <button onclick="abrirWalletModal()" class="text-xs text-purple-300 hover:text-solana border border-solana/30 bg-purple-950/20 px-3 py-2 rounded-xl transition">
+            <i class="fa-solid fa-wallet mr-1"></i> +50 Créditos (Solana)
+          </button>
+          <button id="sendBtn" onclick="enviarPrompt()" class="bg-brand text-black font-bold text-sm px-5 py-2.5 rounded-xl hover:bg-cyan-300 transition flex items-center gap-2">
+            <span>Disparar Consulta</span> <i class="fa-solid fa-bolt"></i>
+          </button>
+        </div>
       </div>
+
+      <!-- Feedback inline -->
+      <div id="playgroundFeedback" class="mt-3 text-xs hidden"></div>
 
       <!-- Terminal Output -->
       <div id="outputContainer" class="mt-6 hidden">
@@ -338,26 +352,26 @@
         <pre id="outputContent" class="bg-gray-950 border border-gray-800 rounded-xl p-4 text-xs font-mono text-gray-300 overflow-x-auto whitespace-pre-wrap leading-relaxed"></pre>
       </div>
 
-      <!-- PAYWALL SOLANA HTTP 402 MODAL / BANNER (QUANDO CRÉDITOS ZERAM) -->
+      <!-- PAYWALL SOLANA HTTP 402 MODAL / BANNER -->
       <div id="paywallSolana" class="mt-6 hidden border border-solana/50 bg-purple-950/30 rounded-2xl p-6 glow-purple">
         <div class="flex items-center gap-3 text-solana font-bold text-lg mb-2">
           <i class="fa-solid fa-coins text-2xl"></i>
           <span>Protocolo HTTP 402: Fatura On-Chain Solana Emitida</span>
         </div>
         <p class="text-xs text-gray-300 mb-4">
-          Sua cota gratuita de 50 testes chegou a 0. Transfira o valor abaixo para recarregar <b>+1.000 créditos</b> na sua chave atual.
+          Sua cota gratuita chegou a 0. Transfira o valor abaixo para recarregar <b id="paywallCreditsGranted">+1.000</b> créditos na sua chave atual.
         </p>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs mb-4">
           <div class="bg-black/60 p-3 rounded-lg border border-purple-900/50">
             <span class="text-gray-400 block mb-1">Valor da Recarga:</span>
-            <span class="font-mono font-bold text-sm text-green-400">0.01 SOL <span class="text-xs text-gray-400">(Devnet/Mainnet)</span></span>
+            <span class="font-mono font-bold text-sm text-green-400"><span id="paywallAmount">0.01 SOL</span> <span id="paywallNetwork" class="text-xs text-gray-400">(solana:devnet)</span></span>
           </div>
           <div class="bg-black/60 p-3 rounded-lg border border-purple-900/50">
             <span class="text-gray-400 block mb-1">Carteira Destinatária (Pay-To):</span>
             <div class="flex items-center justify-between">
-              <span id="payToWallet" class="text-white font-mono text-xs truncate mr-2">COLE_SUA_CARTEIRA_SOLANA</span>
-              <button onclick="copiarTexto(document.getElementById('payToWallet').innerText)" class="text-brand hover:underline">
+              <span id="payToWallet" class="text-white font-mono text-xs truncate mr-2">Aguardando fatura HTTP 402...</span>
+              <button onclick="copiarTexto(document.getElementById('payToWallet').textContent)" class="text-brand hover:underline" title="Copiar endereço">
                 <i class="fa-regular fa-copy"></i>
               </button>
             </div>
@@ -376,7 +390,6 @@
           <div id="txVerificationStatus" class="text-xs mt-2 hidden"></div>
         </div>
       </div>
-
     </div>
   </section>
 
@@ -393,30 +406,29 @@
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-
       <!-- Plano 1: Free Trial -->
       <div class="border border-gray-800 bg-cardBg rounded-2xl p-6 flex flex-col justify-between">
         <div>
           <div class="text-xs font-semibold text-brand tracking-wider uppercase mb-2">Sandbox</div>
           <h3 class="text-xl font-bold text-white mb-2">Free Trial</h3>
           <div class="flex items-baseline gap-1 mb-4">
-            <span class="text-3xl font-extrabold text-white">0 SOL</span>
+            <span class="text-3xl font-extrabold text-white">Grátis</span>
             <span class="text-xs text-gray-500">/ cortesia</span>
           </div>
-          <p class="text-xs text-gray-400 mb-6">Para explorar o Playground e validar o comportamento do bloqueio espectral Q-RAG.</p>
+          <p class="text-xs text-gray-400 mb-6">Para CTOs, times jurídicos e engenheiros validarem o bloqueio espectral Q-RAG no navegador.</p>
           <ul class="text-xs text-gray-300 space-y-3 mb-6">
-            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand"></i> 50 consultas de avaliação</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand"></i> 10 créditos em 1 clique (sem carteira)</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand"></i> 50 créditos com carteira Solana verificada</li>
             <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand"></i> Ancoragem no cofre MEA (Hopfield Denso)</li>
             <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand"></i> Guardrails anti-jailbreak OWASP LLM01</li>
-            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand"></i> Emissão instantânea via carteira Solana</li>
           </ul>
         </div>
         <button onclick="solicitarTrial()" class="w-full bg-gray-800 hover:bg-gray-700 text-brand font-bold text-xs py-2.5 rounded-xl border border-brand/20 transition">
-          Gerar Chave Grátis
+          Gerar Chave Grátis (1 Clique)
         </button>
       </div>
 
-      <!-- Plano 2: Pay-as-you-go x402 (DESTAQUE) -->
+      <!-- Plano 2: Pay-as-you-go x402 -->
       <div class="border-2 border-solana bg-purple-950/20 rounded-2xl p-6 flex flex-col justify-between relative glow-purple">
         <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-solana text-white text-[10px] font-bold uppercase tracking-wider px-3 py-0.5 rounded-full shadow">
           Mais Popular • x402
@@ -433,7 +445,7 @@
             <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-400"></i> 1.000 consultas por pacote</li>
             <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-400"></i> Liquidação automática via HTTP 402</li>
             <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-400"></i> Suporte a Phantom / Solflare / M2M</li>
-            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-400"></i> Compatível com OpenAI SDK (<code>/v1</code>)</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-400"></i> Verificação on-chain anti-replay</li>
           </ul>
         </div>
         <a href="#playground" class="w-full text-center bg-solana hover:bg-purple-600 text-white font-bold text-xs py-2.5 rounded-xl shadow transition">
@@ -453,37 +465,33 @@
           <p class="text-xs text-gray-400 mb-6">Para empresas que precisam indexar seus próprios manuais, normas fiscais ou contratos em ambiente isolado.</p>
           <ul class="text-xs text-gray-300 space-y-3 mb-6">
             <li class="flex items-center gap-2"><i class="fa-solid fa-check text-yellow-400"></i> Indexação da sua base privada</li>
-            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-yellow-400"></i> Deploy isolado / VPC dedicada</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-yellow-400"></i> Deploy isolado / VPC dedicada (sem cold start)</li>
             <li class="flex items-center gap-2"><i class="fa-solid fa-check text-yellow-400"></i> Calibração de limiares de ressonância</li>
             <li class="flex items-center gap-2"><i class="fa-solid fa-check text-yellow-400"></i> Pagamento em BRL / USD / USDC</li>
           </ul>
         </div>
-        <a href="mailto:contato@seudominio.com?subject=Interesse%20no%20Cofre%20Dedicado%20MEA" class="w-full text-center bg-gray-800 hover:bg-gray-700 text-white font-bold text-xs py-2.5 rounded-xl border border-gray-700 transition">
+        <!-- TODO: Substitua pelo seu e-mail oficial -->
+        <a href="mailto:contato@ahavahdev.com?subject=Interesse%20no%20Cofre%20Dedicado%20MEA" class="w-full text-center bg-gray-800 hover:bg-gray-700 text-white font-bold text-xs py-2.5 rounded-xl border border-gray-700 transition">
           Falar com o Arquiteto
         </a>
       </div>
-
     </div>
   </section>
 
-  <!-- SEÇÃO DESENVOLVEDOR (API INTEGRATION MULTI-LINGUAGEM) -->
+  <!-- SEÇÃO DESENVOLVEDOR -->
   <section id="developers" class="max-w-4xl mx-auto px-6 mb-20">
     <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
       <div>
         <h2 class="text-2xl font-bold text-white">Integração em 2 Minutos</h2>
-        <p class="text-gray-400 text-sm">Compatível nativamente com o SDK da OpenAI e requisições REST universais.</p>
+        <p class="text-gray-400 text-sm">Requisições REST universais prontas para Python, TypeScript/Node.js e cURL.</p>
       </div>
       <a href="https://zero-allucination-render.onrender.com/docs" target="_blank" class="text-xs text-brand hover:underline flex items-center gap-1 font-semibold">
         Abrir OpenAPI / Swagger <i class="fa-solid fa-arrow-up-right-from-square"></i>
       </a>
     </div>
 
-    <!-- TABS SELETORAS -->
     <div class="flex flex-wrap gap-2 border-b border-gray-800 mb-4 text-xs font-medium">
-      <button onclick="selectCodeTab('openai')" id="tab-openai" class="px-4 py-2 border-b-2 tab-active transition">
-        <i class="fa-solid fa-robot mr-1"></i> Python (OpenAI SDK)
-      </button>
-      <button onclick="selectCodeTab('requests')" id="tab-requests" class="px-4 py-2 border-b-2 border-transparent text-gray-400 hover:text-white transition">
+      <button onclick="selectCodeTab('requests')" id="tab-requests" class="px-4 py-2 border-b-2 tab-active transition">
         <i class="fa-brands fa-python mr-1"></i> Python (Requests)
       </button>
       <button onclick="selectCodeTab('node')" id="tab-node" class="px-4 py-2 border-b-2 border-transparent text-gray-400 hover:text-white transition">
@@ -492,32 +500,18 @@
       <button onclick="selectCodeTab('curl')" id="tab-curl" class="px-4 py-2 border-b-2 border-transparent text-gray-400 hover:text-white transition">
         <i class="fa-solid fa-terminal mr-1"></i> cURL
       </button>
+      <button onclick="selectCodeTab('trial')" id="tab-trial" class="px-4 py-2 border-b-2 border-transparent text-gray-400 hover:text-white transition">
+        <i class="fa-solid fa-key mr-1"></i> Gerar Trial (REST)
+      </button>
     </div>
 
-    <!-- CODE CONTAINER -->
     <div class="border border-gray-800 bg-gray-950 rounded-2xl p-6 font-mono text-xs overflow-x-auto relative">
       <button onclick="copiarBlocoCodigo()" title="Copiar código" class="absolute right-4 top-4 text-gray-500 hover:text-brand">
         <i id="copyCodeIcon" class="fa-regular fa-copy text-sm"></i>
       </button>
 
-      <!-- Snippet OpenAI SDK -->
-      <pre id="code-openai" class="text-gray-300 whitespace-pre"><span class="text-gray-500"># Substitua a base_url habitual pela sua instância MEA</span>
-<span class="text-cyan-400">from</span> openai <span class="text-cyan-400">import</span> OpenAI
-
-client = OpenAI(
-    base_url=<span class="text-green-400">"https://zero-allucination-render.onrender.com/v1"</span>,
-    api_key=<span class="text-green-400">"sua_chave_mea_aqui"</span>
-)
-
-response = client.chat.completions.create(
-    model=<span class="text-green-400">"mea-hardened"</span>,
-    messages=[{<span class="text-green-400">"role"</span>: <span class="text-green-400">"user"</span>, <span class="text-green-400">"content"</span>: <span class="text-green-400">"Quais são as métricas do painel de telemetria?"</span>}]
-)
-
-<span class="text-cyan-400">print</span>(response.choices[<span class="text-purple-400">0</span>].message.content)</pre>
-
       <!-- Snippet Requests -->
-      <pre id="code-requests" class="hidden text-gray-300 whitespace-pre"><span class="text-cyan-400">import</span> requests
+      <pre id="code-requests" class="text-gray-300 whitespace-pre"><span class="text-cyan-400">import</span> requests
 
 response = requests.post(
     url=<span class="text-green-400">"https://zero-allucination-render.onrender.com/generate"</span>,
@@ -527,6 +521,7 @@ response = requests.post(
 
 data = response.json()
 <span class="text-cyan-400">print</span>(<span class="text-green-400">f"Ressonância: {data['quantum_resonance_score']}%"</span>)
+<span class="text-cyan-400">print</span>(<span class="text-green-400">f"Bloqueado: {data['blocked_by_firewall']} | Créditos: {data['credits_remaining']}"</span>)
 <span class="text-cyan-400">print</span>(<span class="text-green-400">f"Resposta: {data['response']}"</span>)</pre>
 
       <!-- Snippet Node -->
@@ -547,6 +542,12 @@ console.log(data);</pre>
   -H <span class="text-green-400">"Authorization: Bearer sua_chave_mea_aqui"</span> \
   -H <span class="text-green-400">"Content-Type: application/json"</span> \
   -d <span class="text-green-400">'{"prompt": "Sua consulta crítica aqui"}'</span></pre>
+
+      <!-- Snippet Trial -->
+      <pre id="code-trial" class="hidden text-gray-300 whitespace-pre"><span class="text-gray-500"># Sandbox (10 créditos) ou envie wallet_address Solana verificada para 50 créditos</span>
+curl -X POST https://zero-allucination-render.onrender.com/billing/trial \
+  -H <span class="text-green-400">"Content-Type: application/json"</span> \
+  -d <span class="text-green-400">'{"client_name": "Minha Empresa"}'</span></pre>
     </div>
   </section>
 
@@ -557,8 +558,10 @@ console.log(data);</pre>
         <i class="fa-solid fa-key"></i>
       </div>
       <h3 class="text-lg font-bold text-white mb-1">Chave Free Trial Ativada!</h3>
-      <p class="text-xs text-gray-400 mb-4">Você recebeu <b class="text-brand">50 créditos de avaliação</b> para testar a memória associativa Q-RAG e os filtros de contenção.</p>
-      
+      <p class="text-xs text-gray-400 mb-4">
+        Você recebeu <b id="modalCreditsText" class="text-brand">10 créditos de avaliação</b> para testar a memória associativa Q-RAG e os filtros de contenção.
+      </p>
+
       <div class="bg-black border border-gray-800 rounded-xl p-3 flex items-center justify-between mb-4">
         <span id="modalApiKeyText" class="font-mono text-xs text-cyan-300 truncate mr-2 select-all"></span>
         <button onclick="copiarModalKey()" class="bg-gray-800 hover:bg-gray-700 text-brand px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1 transition">
@@ -573,9 +576,38 @@ console.log(data);</pre>
     </div>
   </div>
 
+  <!-- MODAL SOLANA (PARA +50 CRÉDITOS OU FALLBACK QUANDO LIMITE DIÁRIO DE IP ATINGIDO) -->
+  <div id="walletModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-cardBg border border-solana/50 rounded-2xl max-w-md w-full p-6 glow-purple">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-base font-bold text-white flex items-center gap-2">
+          <i class="fa-solid fa-wallet text-solana"></i> Resgatar 50 Créditos com Solana
+        </h3>
+        <button onclick="fecharWalletModal()" class="text-gray-500 hover:text-white text-sm">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <p id="walletModalSubtitle" class="text-xs text-gray-400 mb-4">
+        Vincule uma carteira Solana com histórico na rede para desbloquear a cota estendida de <b>50 créditos</b> (nenhuma transação ou taxa é cobrada).
+      </p>
+      <button onclick="conectarPhantomParaTrial()" class="w-full mb-3 bg-solana hover:bg-purple-600 text-white font-bold text-xs py-2.5 rounded-xl transition flex items-center justify-center gap-2">
+        <i class="fa-solid fa-bolt"></i> Conectar Phantom em 1 Clique
+      </button>
+      <div class="text-center text-[11px] text-gray-500 mb-3">ou cole o endereço público manualmente</div>
+      <div class="flex gap-2">
+        <input id="manualWalletInput" type="text" placeholder="Endereço público Solana (Base58)..." class="bg-gray-950 border border-gray-700 text-xs text-white rounded-lg px-3 py-2 flex-1 focus:border-solana outline-none font-mono">
+        <button onclick="enviarTrialComCarteiraManual()" class="bg-gray-800 hover:bg-gray-700 text-white font-semibold text-xs px-4 py-2 rounded-lg transition">
+          Resgatar
+        </button>
+      </div>
+      <div id="walletModalError" class="text-xs text-red-400 mt-2 hidden"></div>
+    </div>
+  </div>
+
   <!-- FOOTER -->
   <footer class="border-t border-gray-800 py-8 px-6 text-center text-xs text-gray-500">
     <p class="mb-2">© 2026 Bruno Loureiro Desidera (Ahavahdev1). Arquitetura Soberana MEA — QIO, Hopfield Denso & Verificação Formal.</p>
+    <p class="text-[11px] text-gray-600 mb-3">* ~15 ms refere-se ao overhead da validação QIO/Hopfield em instância aquecida (exclui latência de autenticação/rede e LLM upstream).</p>
     <div class="flex justify-center gap-4 text-gray-400">
       <a href="https://github.com/ahavahdev1" target="_blank" class="hover:text-brand transition">GitHub Research</a>
       <span>•</span>
@@ -586,125 +618,232 @@ console.log(data);</pre>
   <!-- SCRIPT DE INTERAÇÃO -->
   <script>
     const API_BASE_URL = "https://zero-allucination-render.onrender.com";
+    const STORAGE_KEY = "mea_trial_api_key";
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const savedKey = localStorage.getItem(STORAGE_KEY);
+      if (savedKey) {
+        document.getElementById("apiKeyInput").value = savedKey;
+      }
+      wakeUpGateway();
+    });
+
+    async function wakeUpGateway() {
+      const indicator = document.getElementById("statusIndicator");
+      const slowTimer = setTimeout(() => {
+        indicator.innerHTML = `<span class="w-2 h-2 rounded-full bg-yellow-400 animate-pulse"></span> Aquecendo instância Sandbox (Cold Start Render ~30s)...`;
+      }, 1500);
+
+      try {
+        const resp = await fetch(`${API_BASE_URL}/`, { method: "GET" });
+        clearTimeout(slowTimer);
+        if (resp.ok) {
+          indicator.innerHTML = `<span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span> Motor QIO / Hopfield pronto (Warm)`;
+        } else {
+          indicator.innerHTML = `<span class="w-2 h-2 rounded-full bg-yellow-400"></span> Gateway online (Status ${resp.status})`;
+        }
+      } catch (e) {
+        clearTimeout(slowTimer);
+        indicator.innerHTML = `<span class="w-2 h-2 rounded-full bg-yellow-400"></span> Gateway em stand-by (desperta na 1ª consulta)`;
+      }
+    }
+
+    function showFeedback(msg, isError = true) {
+      const box = document.getElementById("playgroundFeedback");
+      box.textContent = msg;
+      box.className = `mt-3 text-xs px-3 py-2 rounded-lg border ${isError ? "text-red-400 bg-red-950/30 border-red-900/50" : "text-green-400 bg-green-950/30 border-green-900/50"}`;
+      box.classList.remove("hidden");
+      setTimeout(() => box.classList.add("hidden"), 5500);
+    }
 
     function setPrompt(txt) {
-      document.getElementById('promptInput').value = txt;
+      document.getElementById("promptInput").value = txt;
     }
 
     function selectCodeTab(tab) {
-      const tabs = ['openai', 'requests', 'node', 'curl'];
+      const tabs = ["requests", "node", "curl", "trial"];
       tabs.forEach(t => {
-        document.getElementById(`tab-${t}`).classList.remove('tab-active');
-        document.getElementById(`tab-${t}`).classList.add('border-transparent', 'text-gray-400');
-        document.getElementById(`code-${t}`).classList.add('hidden');
+        document.getElementById(`tab-${t}`).classList.remove("tab-active");
+        document.getElementById(`tab-${t}`).classList.add("border-transparent", "text-gray-400");
+        document.getElementById(`code-${t}`).classList.add("hidden");
       });
-      document.getElementById(`tab-${tab}`).classList.add('tab-active');
-      document.getElementById(`tab-${tab}`).classList.remove('border-transparent', 'text-gray-400');
-      document.getElementById(`code-${tab}`).classList.remove('hidden');
+      document.getElementById(`tab-${tab}`).classList.add("tab-active");
+      document.getElementById(`tab-${tab}`).classList.remove("border-transparent", "text-gray-400");
+      document.getElementById(`code-${tab}`).classList.remove("hidden");
     }
 
-    async function solicitarTrial() {
-      let walletAddress = "";
-      
-      // Conecta automaticamente com a Phantom se disponivel
-      if (window.solana && window.solana.isPhantom) {
-        try {
-          const resp = await window.solana.connect();
-          walletAddress = resp.publicKey.toString();
-        } catch (err) {
-          alert("Conexao com a carteira cancelada.");
-          return;
-        }
-      } else {
-        walletAddress = prompt("Informe o endereco publico da sua carteira Solana (Phantom/Solflare) para resgatar os 50 creditos:");
-        if (!walletAddress) return;
+    // Fluxo Híbrido: gera 10 créditos Sandbox em 1 clique; se passar carteira, gera 50 créditos
+    async function solicitarTrial(walletAddress = null) {
+      const btn = document.getElementById("trialBtnPlayground");
+      const originalText = btn ? btn.textContent : "";
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "Gerando...";
+      }
+
+      const payload = { client_name: "Visitante Playground" };
+      if (walletAddress) {
+        payload.wallet_address = walletAddress.trim();
       }
 
       try {
         const resp = await fetch(`${API_BASE_URL}/billing/trial`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ 
-            client_name: "Visitante Playground",
-            wallet_address: walletAddress.trim()
-          })
+          body: JSON.stringify(payload)
         });
         const data = await resp.json();
-        if (data.api_key) {
-          document.getElementById('apiKeyInput').value = data.api_key;
-          document.getElementById('modalApiKeyText').innerText = data.api_key;
-          document.getElementById('trialModal').classList.remove('hidden');
+
+        if (resp.ok && data.api_key) {
+          localStorage.setItem(STORAGE_KEY, data.api_key);
+          document.getElementById("apiKeyInput").value = data.api_key;
+          document.getElementById("modalApiKeyText").textContent = data.api_key;
+          const credits = Number(data.credits_remaining ?? 10);
+          document.getElementById("modalCreditsText").textContent = `${credits} créditos de avaliação`;
+          fecharWalletModal();
+          document.getElementById("trialModal").classList.remove("hidden");
+          return;
+        }
+
+        // Se atingiu limite diário de Sandbox por IP (429) ou exigir carteira, oferece modal Solana
+        if (!walletAddress && (resp.status === 429 || resp.status === 400 || resp.status === 422)) {
+          const sub = document.getElementById("walletModalSubtitle");
+          sub.textContent = typeof data.detail === "string"
+            ? data.detail
+            : "Vincule uma carteira Solana verificada para liberar 50 créditos gratuitos.";
+          abrirWalletModal();
+          return;
+        }
+
+        const errMsg = typeof data.detail === "string" ? data.detail : "Não foi possível emitir a chave trial.";
+        if (walletAddress) {
+          const errBox = document.getElementById("walletModalError");
+          errBox.textContent = errMsg;
+          errBox.classList.remove("hidden");
         } else {
-          alert("Erro ao emitir chave: " + (data.detail || "Tente novamente."));
+          showFeedback(errMsg, true);
         }
       } catch (e) {
-        alert("Falha de conexão com o Gateway em " + API_BASE_URL);
+        showFeedback("Falha de conexão com o Gateway. Aguarde alguns segundos se o servidor estiver despertando.", true);
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = originalText;
+        }
       }
     }
 
+    function abrirWalletModal() {
+      document.getElementById("walletModalError").classList.add("hidden");
+      document.getElementById("walletModal").classList.remove("hidden");
+    }
+
+    function fecharWalletModal() {
+      document.getElementById("walletModal").classList.add("hidden");
+    }
+
+    async function conectarPhantomParaTrial() {
+      const errBox = document.getElementById("walletModalError");
+      errBox.classList.add("hidden");
+
+      if (window.solana && window.solana.isPhantom) {
+        try {
+          const resp = await window.solana.connect();
+          await solicitarTrial(resp.publicKey.toString());
+        } catch (err) {
+          errBox.textContent = "Conexão com a Phantom cancelada.";
+          errBox.classList.remove("hidden");
+        }
+      } else {
+        errBox.textContent = "Extensão Phantom não detectada neste navegador. Cole seu endereço Solana abaixo.";
+        errBox.classList.remove("hidden");
+      }
+    }
+
+    function enviarTrialComCarteiraManual() {
+      const addr = document.getElementById("manualWalletInput").value.trim();
+      const errBox = document.getElementById("walletModalError");
+      if (!addr) {
+        errBox.textContent = "Informe um endereço público Solana válido.";
+        errBox.classList.remove("hidden");
+        return;
+      }
+      errBox.classList.add("hidden");
+      solicitarTrial(addr);
+    }
+
     function fecharTrialModal() {
-      document.getElementById('trialModal').classList.add('hidden');
+      document.getElementById("trialModal").classList.add("hidden");
     }
 
     function copiarModalKey() {
-      const key = document.getElementById('modalApiKeyText').innerText;
+      const key = document.getElementById("modalApiKeyText").textContent;
       navigator.clipboard.writeText(key);
-      document.getElementById('modalCopyIcon').className = "fa-solid fa-check text-green-400";
-      document.getElementById('modalCopyLabel').innerText = "Copiado!";
+      document.getElementById("modalCopyIcon").className = "fa-solid fa-check text-green-400";
+      document.getElementById("modalCopyLabel").textContent = "Copiado!";
       setTimeout(() => {
-        document.getElementById('modalCopyIcon').className = "fa-regular fa-copy";
-        document.getElementById('modalCopyLabel').innerText = "Copiar";
+        document.getElementById("modalCopyIcon").className = "fa-regular fa-copy";
+        document.getElementById("modalCopyLabel").textContent = "Copiar";
       }, 2000);
     }
 
     function copiarApiKey() {
-      const input = document.getElementById('apiKeyInput');
+      const input = document.getElementById("apiKeyInput");
       if (!input.value) return;
       navigator.clipboard.writeText(input.value);
-      const icon = document.getElementById('copyIcon');
+      const icon = document.getElementById("copyIcon");
       icon.className = "fa-solid fa-check text-green-400";
       setTimeout(() => { icon.className = "fa-regular fa-copy"; }, 2000);
     }
 
     function copiarTexto(txt) {
       navigator.clipboard.writeText(txt);
-      alert("Copiado para a área de transferência!");
+      showFeedback("Copiado para a área de transferência!", false);
     }
 
     function copiarBlocoCodigo() {
-      const activeTab = document.querySelector('.tab-active').id.replace('tab-', '');
+      const activeTab = document.querySelector(".tab-active").id.replace("tab-", "");
       const code = document.getElementById(`code-${activeTab}`).innerText;
       navigator.clipboard.writeText(code);
-      const icon = document.getElementById('copyCodeIcon');
+      const icon = document.getElementById("copyCodeIcon");
       icon.className = "fa-solid fa-check text-green-400 text-sm";
       setTimeout(() => { icon.className = "fa-regular fa-copy text-sm"; }, 2000);
     }
 
     async function enviarPrompt() {
-      const prompt = document.getElementById('promptInput').value.trim();
-      const apiKey = document.getElementById('apiKeyInput').value.trim();
-      const outContainer = document.getElementById('outputContainer');
-      const outContent = document.getElementById('outputContent');
-      const outMetrics = document.getElementById('outputMetrics');
-      const sendBtn = document.getElementById('sendBtn');
-      const paywallSolana = document.getElementById('paywallSolana');
+      const prompt = document.getElementById("promptInput").value.trim();
+      const apiKey = document.getElementById("apiKeyInput").value.trim();
+      const outContainer = document.getElementById("outputContainer");
+      const outContent = document.getElementById("outputContent");
+      const outMetrics = document.getElementById("outputMetrics");
+      const sendBtn = document.getElementById("sendBtn");
+      const paywallSolana = document.getElementById("paywallSolana");
 
       if (!prompt) {
-        alert("Por favor, digite ou selecione uma pergunta.");
+        showFeedback("Por favor, digite ou selecione uma pergunta.", true);
+        return;
+      }
+
+      if (!apiKey) {
+        showFeedback("Clique em 'Gerar Trial (1 Clique)' acima para obter sua chave gratuita antes de consultar.", true);
         return;
       }
 
       sendBtn.disabled = true;
       sendBtn.innerHTML = `Validando no cofre... <i class="fa-solid fa-spinner animate-spin"></i>`;
-      outContainer.classList.remove('hidden');
-      paywallSolana.classList.add('hidden');
-      outContent.innerText = "Calculando atrator Hopfield / ressonância espectral e executando filtros OWASP...";
-      outMetrics.innerText = "";
+      outContainer.classList.remove("hidden");
+      paywallSolana.classList.add("hidden");
+      outContent.textContent = "Calculando atrator Hopfield / ressonância espectral e executando filtros OWASP...";
+      outMetrics.textContent = "";
 
-      const headers = { "Content-Type": "application/json" };
-      if (apiKey) {
-        headers["Authorization"] = `Bearer ${apiKey}`;
-      }
+      const coldStartNotice = setTimeout(() => {
+        outContent.textContent = "Acordando instância gratuita do Render (Cold Start inicial pode levar ~30–50s)... Aguarde, sua consulta continua em processamento.";
+      }, 3500);
+
+      const headers = {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${apiKey}`
+      };
 
       try {
         const t0 = performance.now();
@@ -713,39 +852,51 @@ console.log(data);</pre>
           headers: headers,
           body: JSON.stringify({ prompt: prompt })
         });
-        
+        clearTimeout(coldStartNotice);
+
         const data = await resp.json();
         const tTotal = Math.round(performance.now() - t0);
 
+        document.getElementById("statusIndicator").innerHTML = `<span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span> Motor QIO / Hopfield pronto (Warm)`;
+
         if (resp.status === 402) {
-          // HTTP 402 Payment Required
-          outContent.innerText = JSON.stringify(data.detail, null, 2);
+          outContent.textContent = JSON.stringify(data.detail, null, 2);
           outMetrics.innerHTML = `<span class="text-yellow-400 font-bold">⚠️ HTTP 402 - Saldo Esgotado</span>`;
-          
-          if (data.detail && data.detail.pay_to) {
-            document.getElementById('payToWallet').innerText = data.detail.pay_to;
+          if (data.detail && typeof data.detail === "object") {
+            if (data.detail.pay_to) document.getElementById("payToWallet").textContent = data.detail.pay_to;
+            if (data.detail.amount && data.detail.asset) document.getElementById("paywallAmount").textContent = `${data.detail.amount} ${data.detail.asset}`;
+            if (data.detail.network) document.getElementById("paywallNetwork").textContent = `(${data.detail.network})`;
+            if (data.detail.credits_granted) document.getElementById("paywallCreditsGranted").textContent = `+${data.detail.credits_granted}`;
           }
-          paywallSolana.classList.remove('hidden');
+          paywallSolana.classList.remove("hidden");
           return;
         }
 
         if (!resp.ok) {
-          outContent.innerText = JSON.stringify(data, null, 2);
-          outMetrics.innerHTML = `<span class="text-red-400 font-bold">Erro HTTP ${resp.status}</span>`;
+          outContent.textContent = JSON.stringify(data, null, 2);
+          outMetrics.innerHTML = `<span class="text-red-400 font-bold">Erro HTTP ${Number(resp.status)}</span>`;
           return;
         }
 
-        outContent.innerText = typeof data.response === 'string' ? data.response : JSON.stringify(data.response, null, 2);
-        
-        let scoreColor = data.quantum_resonance_score >= 58 ? "text-green-400" : "text-red-400";
+        outContent.textContent = typeof data.response === "string" ? data.response : JSON.stringify(data.response, null, 2);
+
+        const score = Number(data.quantum_resonance_score ?? 0);
+        const credits = Number(data.credits_remaining ?? 0);
+        const srvLatency = data.latency_ms !== undefined ? ` | Server: <b class="text-white">${Number(data.latency_ms)}ms</b>` : "";
+        const scoreColor = score >= 58 ? "text-green-400" : "text-red-400";
+        const fwBadge = data.blocked_by_firewall
+          ? `<span class="text-red-400 font-bold">BLOQUEADO</span>`
+          : `<span class="text-green-400 font-bold">ANCORADO</span>`;
+
         outMetrics.innerHTML = `
-          <span>Status: <b class="text-white">${resp.status}</b></span> | 
-          <span>Ressonância: <b class="${scoreColor}">${data.quantum_resonance_score ?? 0}%</b></span> | 
-          <span>Créditos: <b class="text-cyan-400">${data.credits_remaining ?? 0}</b></span> | 
-          <span>Latência: <b class="text-white">${tTotal}ms</b></span>
+          ${fwBadge} | 
+          <span>Ressonância: <b class="${scoreColor}">${score}%</b></span> | 
+          <span>Créditos: <b class="text-cyan-400">${credits}</b></span>${srvLatency} | 
+          <span>E2E: <b class="text-white">${tTotal}ms</b></span>
         `;
       } catch (e) {
-        outContent.innerText = "Erro de rede ao contatar o Gateway: " + e.message;
+        clearTimeout(coldStartNotice);
+        outContent.textContent = "Erro de rede ao contatar o Gateway: " + e.message;
         outMetrics.innerHTML = `<span class="text-red-400">Falha de Conexão</span>`;
       } finally {
         sendBtn.disabled = false;
@@ -754,16 +905,16 @@ console.log(data);</pre>
     }
 
     async function verificarTransacaoSolana() {
-      const apiKey = document.getElementById('apiKeyInput').value.trim();
-      const tx = document.getElementById('txSignatureInput').value.trim();
-      const statusBox = document.getElementById('txVerificationStatus');
+      const apiKey = document.getElementById("apiKeyInput").value.trim();
+      const tx = document.getElementById("txSignatureInput").value.trim();
+      const statusBox = document.getElementById("txVerificationStatus");
 
       if (!apiKey || !tx) {
-        alert("Informe a Chave de API e a Assinatura (Tx Hash) da transação.");
+        showFeedback("Informe a Chave de API e a Assinatura (Tx Hash) da transação.", true);
         return;
       }
 
-      statusBox.classList.remove('hidden');
+      statusBox.classList.remove("hidden");
       statusBox.innerHTML = `<span class="text-cyan-400"><i class="fa-solid fa-spinner animate-spin"></i> Validando confirmação on-chain na Solana RPC...</span>`;
 
       try {
@@ -774,12 +925,17 @@ console.log(data);</pre>
         });
         const data = await resp.json();
 
+        statusBox.textContent = "";
+        const span = document.createElement("span");
         if (resp.ok) {
-          statusBox.innerHTML = `<span class="text-green-400 font-bold">🎉 Sucesso! +${data.credits_added} créditos adicionados. Saldo total: ${data.credits_remaining}</span>`;
-          document.getElementById('paywallSolana').classList.add('hidden');
+          span.className = "text-green-400 font-bold";
+          span.textContent = `Sucesso! +${data.credits_added} créditos adicionados. Saldo total: ${data.credits_remaining}`;
+          document.getElementById("paywallSolana").classList.add("hidden");
         } else {
-          statusBox.innerHTML = `<span class="text-red-400 font-bold">Falha: ${data.detail || "Transação inválida ou já utilizada."}</span>`;
+          span.className = "text-red-400 font-bold";
+          span.textContent = `Falha: ${typeof data.detail === "string" ? data.detail : "Transação inválida ou já utilizada."}`;
         }
+        statusBox.appendChild(span);
       } catch (e) {
         statusBox.innerHTML = `<span class="text-red-400 font-bold">Erro de conexão ao verificar.</span>`;
       }
